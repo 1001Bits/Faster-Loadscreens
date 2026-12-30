@@ -1,0 +1,211 @@
+{
+  "modName": "FasterLoadscreens",
+  "displayName": "Faster Loadscreens",
+  "cursorFillMode": "topToBottom",
+  "pages": [
+    {
+      "pageDisplayName": "Loading Screen",
+      "content": [
+        {
+          "text": "Loading screen loop",
+          "type": "header"
+        },
+        {
+          "id": "iLoopMode:LoadingScreen",
+          "text": "Loop mode",
+          "type": "enum",
+          "help": "Auto picks Throttle on flat Skyrim and Off on VR. Freeze is fastest but stops loading-screen animation after a few frames.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Auto",
+              "Off",
+              "Throttle",
+              "Freeze"
+            ]
+          }
+        },
+        {
+          "id": "iThrottleMs:LoadingScreen",
+          "text": "Throttle strength (ms per frame)",
+          "type": "slider",
+          "help": "Used by Throttle mode on flat Skyrim; VR uses iThrottleMsVR in the SKSE INI. Lower is a smoother loading screen, higher loads faster. 50 is about 19 fps, 33 is about 30 fps.",
+          "valueOptions": {
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingInt"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Fades",
+      "content": [
+        {
+          "text": "Fade duration in seconds",
+          "type": "header"
+        },
+        {
+          "id": "bOverrideFades:Fades",
+          "text": "Override fade durations",
+          "type": "toggle",
+          "help": "On: apply the fade sliders below. Off: put the game's original fade values back.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "fMinSecondsForLoadFadeIn:Fades",
+          "text": "Min load fade-in",
+          "type": "slider",
+          "help": "Left on vanilla by default. Lowering this can reveal visual world-building at the end of a load.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0001,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fLoadGameFadeSecs:Fades",
+          "text": "Load-game fade",
+          "type": "slider",
+          "help": "Fade to black before a load or quit started from the Journal. Vanilla is 1.0.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fFadeToBlackFadeSeconds:Fades",
+          "text": "Fade to black",
+          "type": "slider",
+          "help": "Fade-in ramp after a load, flat Skyrim only. Vanilla is 1.0.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fFastTravelFadeSecs:Fades",
+          "text": "Fast-travel fade",
+          "type": "slider",
+          "help": "Vanilla is 0.5.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fAutoDoorFadeSecs:Fades",
+          "text": "Auto-door fade",
+          "type": "slider",
+          "help": "Fade-to-black for auto-load doors. Vanilla is 0.5.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fNormalDoorFadeSecs:Fades",
+          "text": "Door fade",
+          "type": "slider",
+          "help": "Fade-to-black for activated load doors. Vanilla is 0.4.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "formatString": "{2}"
+          }
+        },
+        {
+          "id": "fNormalDoorFadeWait:Fades",
+          "text": "Door fade wait",
+          "type": "slider",
+          "help": "Short hold in the door sequence. Vanilla is 0.01.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0.01,
+            "max": 1.0,
+            "step": 0.01,
+            "formatString": "{2}"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Preloading",
+      "content": [
+        {
+          "text": "Preloading (experimental, off by default)",
+          "type": "header"
+        },
+        {
+          "id": "bPrefetchExteriorCells:Prefetch",
+          "text": "Preload city gates (experimental)",
+          "type": "toggle",
+          "help": "Experimental and off by default. Loads the area behind a city gate while you approach or aim at it, so passing through is faster. Turn it off if you see problems.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bPrefetchInteriorModels:Prefetch",
+          "text": "Preload interior models (experimental)",
+          "type": "toggle",
+          "help": "Experimental and off by default. Loads the models of the interior behind the door you approach or aim at, so entering it is faster. Nothing inside is placed or started early. Turn it off if you see problems.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Performance",
+      "content": [
+        {
+          "text": "Loader priority and scripts",
+          "type": "header"
+        },
+        {
+          "id": "bBoostPriority:Boost",
+          "text": "Boost process priority",
+          "type": "toggle",
+          "help": "Raise the process to HIGH priority during each load. Off by default. Can contend with SSE Display Tweaks on weak CPUs.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "fPostLoadUpdateTimeMS:Papyrus",
+          "text": "Script settle time (ms)",
+          "type": "slider",
+          "help": "Papyrus post-load settle budget in ms. -1 leaves Skyrim or another mod's value untouched; vanilla is 500. Very low values can expose timing-sensitive scripts.",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 500,
+            "step": 1,
+            "formatString": "{0}"
+          }
+        }
+      ]
+    }
+  ]
+}

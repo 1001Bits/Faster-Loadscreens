@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "faster-loadscreens-skyrim",
+  "version": "1.6.3",
+  "description": "Skyrim SE/AE/VR SKSE plugin that minimizes loading screen duration",
+  "dependencies": [
+    {
+      "name": "commonlibsse-ng",
+      "version>=": "6.6.3",
+      "default-features": false
+    },
+    "spdlog",
+    "minhook"
+  ]
+}
